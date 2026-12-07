@@ -1,13 +1,10 @@
-<svelte:head>
-	<title>Curation Email Helper</title>
-	<html lang="en" />
-</svelte:head>
-
 <script>
-	import Select from 'svelte-select';
-	import Config from './config.json';
+  import svelteLogo from './assets/svelte.svg'
+  import viteLogo from './assets/vite.svg'
+  import heroImg from './assets/hero.png'
+  import Config from './config.json'
 
-	// prop for url search params: ?select=opt1,opt2
+  // prop for url search params: ?select=opt1,opt2
 	export let searchParams = [];
 
 	// initial Config.items from searchParams
@@ -51,33 +48,33 @@
 </script>
 
 <style>
-.app-container {
-	width: 750px;
-	margin: 0 auto;
-}
-.email-text{
-	border: 1px solid #d8dbdf;
-    border-radius: 3px;
-    padding: 20px;
-    margin: 10px auto;
-}
+  .app-container {
+    width: 750px;
+    margin: 0 auto;
+  }
+  .email-text{
+    border: 1px solid #d8dbdf;
+      border-radius: 3px;
+      padding: 20px;
+      margin: 10px auto;
+  }
 
-.email-select {
-	--height: 40px;
-	--multiItemBorderRadius: 2px;
-	--multiClearHeight: 10px;
-	--multiClearWidth: 10px;
-	--multiClearTop: 11px;
-	--multiClearRadius: 50%;
-}
-.email-text  p {
-	margin: 0px;
-}
+  .email-select {
+    --height: 40px;
+    --multiItemBorderRadius: 2px;
+    --multiClearHeight: 10px;
+    --multiClearWidth: 10px;
+    --multiClearTop: 11px;
+    --multiClearRadius: 50%;
+  }
+  .email-text  p {
+    margin: 0px;
+  }
 </style>
 
 <div class="app-container">
 	<div class="email-select">
-		<Select items={Config.items} selectedValue={initialSelections} on:select={handleSelect} isMulti={true} {groupBy}></Select>
+		
 	</div>
 	<div class="email-text">
 		{@html Config.preamble}

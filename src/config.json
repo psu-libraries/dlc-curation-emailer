@@ -12,7 +12,7 @@
             "name": "correction",
             "preamble": "In accordance with <a href='https://scholarsphere.psu.edu/policies#curation-policy'>ScholarSphere's curation policy</a>, we corrected the deposit metadata as follows:"
         },{
-            "name": "withdrawal",
+            "name": "withdrawal"
         }
     ],
     "items": [
@@ -21,84 +21,96 @@
             "value":"required_signature",
             "description": "Your file contains a signature on page ____. Documents with signatures are not accepted on ScholarSphere. Please upload files with signature(s) removed within two weeks or they will be removed on your behalf.",
             "group": "required"
-        },{
+        },
+        {
             "label": "Remove file(s) with sensitive information",
             "value":"required_sensitive",
             "description": "Information with a Sensitive Information Classification of Moderate (Level 2) or higher according to <a href='https://policy.psu.edu/policies/ad95'>Penn State Policy AD95 Information Assurance and IT Security</a> is not permitted in ScholarSphere. We have removed public access to these files. Please provide file(s) with the sensitive information removed.",
             "group": "required"
-        },{
+        },
+        {
             "label": "Explain scholarly import",
             "value":"required_scholarly",
             "description": "ScholarSphere deposits must be of scholarly import, including publications, instructional materials, creative works, and research data produced in support of Penn State's teaching, learning, and research mission. The deposit does not appear to meet this requirement. Please provide a justification for the material to avoid its removal from the repository.",
             "group": "required"
-        },{
+        },
+        {
             "label": "Other Requirement",
             "value":"required_other",
             "description": "requirement description...",
             "group": "required"
-        },{
+        },
+        {
             "label":"Change Access Setting for Open Access Articles",
             "value":"suggestion_public_access_article",
             "description":"Articles deposited with the Penn State Only Access setting do not satisfy Penn State's Open Access to Scholarly Articles Policy (AC02) requirements. To satisfy the policy, consider changing the Access setting to Public. You can do this through the Work Settings page.",
             "group":"suggestion"
-        },{
+        },
+        {
             "label":"Change Access Setting to Public",
             "value":"suggestion_public_access",
             "description":"The \"Penn State\" access setting prevents the public from downloading your files. Please consider changing the access setting to \"Public\". Further, if you applied an open access license such as <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC-BY 4.0</a> to the submission, the Libraries may change the access setting for this work given the permissions granted by the license.",
             "group":"suggestion"
-        }, {
+        },
+        {
             "label":"Upload Accepted Version",
             "value":"suggestion_accepted_version",
             "description":"The uploaded file appears to be the published version of a journal article. Many publishers do not allow depositing the published version of an article in institutional repositories. Please consider uploading the <a href='https://psu.libanswers.com/faq/279953'>accepted manuscript version</a> instead; doing so will satisfy the Penn State Open Access Policy (AC02) requirement. Guidance for determining the best article version to deposit can be found on <a href='https://psu.libanswers.com/faq/279046'>this FAQ</a>.",
             "group":"suggestion"
-        },{
+        },
+        {
             "label":"Upload README.txt",
             "value":"suggestion_readme",
             "description":"Readme files are required for datasets and code deposits. Please provide a README file to document your dataset or code. A guide with a README template is available <a href='https://github.com/psu-stewardship/scholarsphere/wiki/README-Guide'>here</a>.",
             "group": "suggestion"
-        },{
+        },
+        {
             "label":"Create a DOI",
             "value":"suggestion_doi",
             "description":"If you plan to reference this material in a publication, you should create a persistent identifier (DOI) for its citation. You can create a DOI for your submission through the \"Work Settings\" page.",
             "group": "suggestion"
-        },{
+        },
+        {
             "label": "Software License Used for Non-Software Content",
             "value":"suggestion_nonsoftware_license",
             "description": "The license you have selected (___) is for software source code, however your deposit does not include software source code. Please consider changing the license to a <a href='https://creativecommons.org/licenses/'>Creative Commons license</a>, which is more suitable for this material. You may create a new version with the updated license or, if you prefer, I can update the license on the current version.",
             "group": "suggestion"
-        },{
+        },
+        {
             "label":"Other Suggestion",
             "value":"suggestion_other",
             "description":"suggestion description ...",
             "group": "suggestion"
-        },{
+        },
+        {
             "label":"Corrections to the DOI",
             "value":"correction_doi",
             "description":"We found the publisher's DOI for the deposited material and we included it in the record metadata.",
             "group": "correction"
-        },{
+        },
+        {
             "label": "Corrections to Authors/Creators",
             "value":"correction_authors",
             "description": "We updated the deposit's authors/creators metadata based on information in the uploaded files.",
             "group": "correction"
-        },{
+        },
+        {
             "label":"Corrections to Descriptive Metadata",
             "value":"correction_metadata",
             "description": "We updated the deposit title, publication date, keywords, subject, or other metadata based on information in the uploaded files.",
             "group": "correction"
-        },{
+        },
+        {
             "label":"Other Correction",
             "value":"correction_other",
             "description":"correction description ...",
             "group": "correction"
-        },{
+        },
+        {
             "label": "For works facing withdrawal",
             "value":"withdrawal_other",
-            "description": "<p>The file uploaded with your recent deposit to ScholarSphere [link] does not meet the repository’s policy requirements regarding scholarly materials. ScholarSphere deposits must be of scholarly import, including publications, instructional materials, creative works, and research data produced in support of Penn State's teaching, learning, and research mission. A file of scholarly import must be provided by [date] or this work will be withdrawn. [insert sentence about what specific outcome/file we are seeking].</p><p>
-Please note that if your work is withdrawn, it will no longer be accessible via ScholarSphere and you may no longer be in compliance with the university’s open access policy. Please contact the Office of Scholarly Communications and Copyright at openaccess@psu.edu if you have questions regarding Penn State’s open access policy, or the ScholarSphere curation team at scholarsphere@psu.edu if you need assistance in updating your deposit.</p>
-",
+            "description": "<p>The file uploaded with your recent deposit to ScholarSphere [link] does not meet the repository's policy requirements regarding scholarly materials. ScholarSphere deposits must be of scholarly import, including publications, instructional materials, creative works, and research data produced in support of Penn State's teaching, learning, and research mission. A file of scholarly import must be provided by [date] or this work will be withdrawn. [insert sentence about what specific outcome/file we are seeking].</p><p>Please note that if your work is withdrawn, it will no longer be accessible via ScholarSphere and you may no longer be in compliance with the university’s open access policy. Please contact the Office of Scholarly Communications and Copyright at openaccess@psu.edu if you have questions regarding Penn State’s open access policy, or the ScholarSphere curation team at scholarsphere@psu.edu if you need assistance in updating your deposit.</p>",
             "group": "withdrawal"
-        },
         }
     ]
 }
