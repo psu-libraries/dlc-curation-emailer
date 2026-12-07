@@ -1,7 +1,4 @@
 <script>
-  import svelteLogo from './assets/svelte.svg'
-  import viteLogo from './assets/vite.svg'
-  import heroImg from './assets/hero.png'
   import Config from './config.json'
 
   // prop for url search params: ?select=opt1,opt2
