@@ -13,5 +13,8 @@
     "svelte": "^5.59.1",
     "vite": "^8.4.0",
     "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "svelte-select": "^6.0.0"
   }
 }
