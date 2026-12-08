@@ -25,6 +25,9 @@
 
 	function handleSelect(items) {
 		setSelections(items ?? []);
+		setTimeout(() => {
+			setSelectedItems();
+		}, 1);
 	}
 
 	const groupBy = (item) => item.group;
@@ -37,12 +40,29 @@
 		const test = values.test
 	}
 
+	function setSelectedItems() {
+		let idSet = new Set();
+
+		document.querySelectorAll('input').forEach(input => {
+			const NAME = input.name;
+			const ID = input.id;
+	
+			if ((ID === NAME) && (NAME != "" || ID != "")) {				
+				idSet.add(ID)
+			}
+		});
+		
+		idSet.forEach(id => {
+			inputHandler(id, "SKIP");
+		});
+	}
+
 	function inputHandler(classIDName, defaultValue) {
 		let newValue = document.getElementById(classIDName).value;
 		const ELEMENT = document.getElementsByClassName(classIDName);
 		
 		const DATE_FORMAT_REGEX = /^\d{4}-\d{2}-\d{2}$/
-
+		
 		if (DATE_FORMAT_REGEX.test(newValue)) {
 			const DATE_VALUES = newValue.split('-');
 			const MONTHS = [ "January", "February", "March", "April", "May", "June", 
@@ -52,7 +72,9 @@
 		}
 
 		for (let i = 0; i < ELEMENT.length; i++) {
-			if (newValue === "") {
+			if (newValue === "" && defaultValue === "SKIP") {
+				return;
+			} else if (newValue === "") {
 				ELEMENT[i].textContent = defaultValue;
 			} else {
 				ELEMENT[i].textContent = newValue;
