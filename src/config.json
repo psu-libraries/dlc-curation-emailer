@@ -1,5 +1,5 @@
 {
-    "preamble": "<p>Dear <span class=\"email-addressee\">____</span>, </p><p>Thank you for your ScholarSphere deposit [<span class=\"email-deposit-link\">link</span>]. After we receive a submission, we review it to ensure that it is as complete, accessible, and understandable as possible. If we identified any required or suggested changes for you to make, they are outlined below.</p>",
+    "preamble": "<p>Dear <span class=\"email-addressee\">____</span>, </p><p>Thank you for your ScholarSphere deposit [<a href=\"\" class=\"deposit-link\">link</a>]. After we receive a submission, we review it to ensure that it is as complete, accessible, and understandable as possible. If we identified any required or suggested changes for you to make, they are outlined below.</p>",
     "postscript": "<p>Please let us know if you have any questions or concerns. We would be happy to discuss our review of your submission should you wish to do so.</p><p>Sincerely,<br/><span class=\"email-sender\">______</span></p>",
     "groups": [
         {
@@ -37,7 +37,7 @@
         {
             "label": "Other Requirement",
             "value": "required_other",
-            "description": "<span class=\"email-other-requirement\">requirement description...</span>",
+            "description": "<span class=\"other-requirement\">requirement description...</span>",
             "group": "required"
         },
         {
@@ -79,7 +79,7 @@
         {
             "label": "Other Suggestion",
             "value": "suggestion_other",
-            "description": "<span class=\"email-other-suggestion\">suggestion description...</span>",
+            "description": "<span class=\"other-suggestion\">suggestion description...</span>",
             "group": "suggestion"
         },
         {
@@ -103,13 +103,13 @@
         {
             "label": "Other Correction",
             "value": "correction_other",
-            "description": "<span class=\"email-other-correction\">correction description...<span>",
+            "description": "<span class=\"other-correction\">correction description...<span>",
             "group": "correction"
         },
         {
             "label": "For works facing withdrawal",
             "value": "withdrawal_other",
-            "description": "<p>The file uploaded with your recent deposit to ScholarSphere [<span class=\"email-deposit-link\">link</span>] does not meet the repository's policy requirements regarding scholarly materials. ScholarSphere deposits must be of scholarly import, including publications, instructional materials, creative works, and research data produced in support of Penn State's teaching, learning, and research mission. A file of scholarly import must be provided by <span class=\"email-provided-by\"><b>[date]</b></span> or this work will be withdrawn. <span class=\"email-expected-outcome\">[insert sentence about what specific outcome/file we are seeking]</span>.</p><p>Please note that if your work is withdrawn, it will no longer be accessible via ScholarSphere and you may no longer be in compliance with the university’s open access policy. Please contact the Office of Scholarly Communications and Copyright at openaccess@psu.edu if you have questions regarding Penn State’s open access policy, or the ScholarSphere curation team at scholarsphere@psu.edu if you need assistance in updating your deposit.</p>",
+            "description": "<p>The file uploaded with your recent deposit to ScholarSphere [<a href=\"\" class=\"deposit-link\">link</a>] does not meet the repository's policy requirements regarding scholarly materials. ScholarSphere deposits must be of scholarly import, including publications, instructional materials, creative works, and research data produced in support of Penn State's teaching, learning, and research mission. A file of scholarly import must be provided by <span class=\"provided-by\" style=\"font-weight: bold\">[date]</span> or this work will be withdrawn. <span class=\"expected-outcome\">[insert sentence about what specific outcome/file we are seeking].</span></p><p>Please note that if your work is withdrawn, it will no longer be accessible via ScholarSphere and you may no longer be in compliance with the university’s open access policy. Please contact the Office of Scholarly Communications and Copyright at <a href=\"mailto:openaccess@psu.edu\">openaccess@psu.edu</a> if you have questions regarding Penn State’s open access policy, or the ScholarSphere curation team at <a href=\"mailto:scholarsphere@psu.edu\">scholarsphere@psu.edu</a> if you need assistance in updating your deposit.</p>",
             "group": "withdrawal"
         }
     ]

@@ -24,7 +24,7 @@
 	}
 
 	function handleSelect(items) {
-		setSelections(items ?? [])
+		setSelections(items ?? []);
 	}
 
 	const groupBy = (item) => item.group;
@@ -35,6 +35,31 @@
 
 	function setBlankField(values) {
 		const test = values.test
+	}
+
+	function inputHandler(classIDName, defaultValue) {
+		let newValue = document.getElementById(classIDName).value;
+		const ELEMENT = document.getElementsByClassName(classIDName);
+		
+		const DATE_FORMAT_REGEX = /^\d{4}-\d{2}-\d{2}$/
+
+		if (DATE_FORMAT_REGEX.test(newValue)) {
+			const DATE_VALUES = newValue.split('-');
+			const MONTHS = [ "January", "February", "March", "April", "May", "June", 
+           					"July", "August", "September", "October", "November", "December" ];
+			
+			newValue = `${MONTHS[DATE_VALUES[1] - 1]} ${DATE_VALUES[2]}, ${DATE_VALUES[0]}`
+		}
+
+		for (let i = 0; i < ELEMENT.length; i++) {
+			if (newValue === "") {
+				ELEMENT[i].textContent = defaultValue;
+			} else {
+				ELEMENT[i].textContent = newValue;
+	
+				if (ELEMENT[i].localName === 'a') ELEMENT[i].href = newValue;
+			}
+		}
 	}
 </script>
 
@@ -144,31 +169,96 @@
 	</div>
 
 	<div class="email-blank-space-text-fields">
-	<!-- TODO change the below names and ids to the labels used in the config.json (where appropriate). This should simplify activation. -->
 		<div class="constant column">
 			<h1>Constant Fields</h1>
-			<input type="text" name="addressee" id="addressee" placeholder="Addressee">
-			<input type="text" name="sender" id="sender" placeholder="Sender">
-			<input type="text" name="deposit-link" id="deposit-link" placeholder="Deposit Link">
+			<input
+				type="text"
+				name="email-addressee"
+				id="email-addressee"
+				placeholder="Addressee"
+				on:input={() => inputHandler("email-addressee", "____")}
+				data-1p-ignore
+				data-lpignore="true"
+			>
+			<input
+				type="text"
+				name="email-sender"
+				id="email-sender"
+				placeholder="Sender"
+				on:input={() => inputHandler("email-sender", "______")}
+			>
+			<input
+				type="text"
+				name="deposit-link"
+				id="deposit-link"
+				placeholder="Deposit Link"
+				on:input={() => inputHandler("deposit-link", "link")}
+			>
 		</div>
+
 		<div class="required column">
 			<h1>Required</h1>
-			<input type="number" name="signature-page-number" id="signature-page-number" placeholder="0">
-			<input type="text" name="other-requirement" id="other-requirement" placeholder="Other Requirement">
+			<input
+				type="number"
+				name="signature-page-number"
+				id="signature-page-number"
+				placeholder="Page Number"
+				on:input={() => inputHandler("signature-page-number", "____")}
+			>
+			<input
+				type="text"
+				name="other-requirement"
+				id="other-requirement"
+				placeholder="Other Requirement"
+				on:input={() => inputHandler("other-requirement", "requirement description...")}
+			>
 		</div>
+
 		<div class="suggestion column">
 			<h1>Suggestion</h1>
-			<input type="text" name="software-license" id="software-license" placeholder="Software License">
-			<input type="text" name="other-suggestion" id="other-suggestion" placeholder="Other Suggestion">
+			<input
+				type="text"
+				name="software-license"
+				id="software-license"
+				placeholder="Software License"
+				on:input={() => inputHandler("software-license", "___")}
+			>
+			<input
+				type="text"
+				name="other-suggestion"
+				id="other-suggestion"
+				placeholder="Other Suggestion"
+				on:input={() => inputHandler("other-suggestion", "suggestion description...")}
+			>
 		</div>
+
 		<div class="correction column">
 			<h1>Correction</h1>
-			<input type="text" name="other-correction" id="other-correction" placeholder="Other Correction">
+			<input
+				type="text"
+				name="other-correction"
+				id="other-correction"
+				placeholder="Other Correction"
+				on:input={() => inputHandler("other-correction", "correction description...")}
+			>
 		</div>
+		
 		<div class="withdrawl column">
 			<h1>Withdrawl</h1>
-			<input type="date" name="provided-by" id="provided-by" value="{DEADLINE_STRING}">
-			<input type="text" name="expected-outcome" id="expected-outcome" placeholder="Expected outcome">
+			<input
+				type="date"
+				name="provided-by"
+				id="provided-by"
+				value="{DEADLINE_STRING}"
+				on:input={() => inputHandler("provided-by", "[date]")}
+			>
+			<input
+				type="text"
+				name="expected-outcome"
+				id="expected-outcome"
+				placeholder="Expected outcome"
+				on:input={() => inputHandler("expected-outcome", "[insert sentence about what specific outcome/file we are seeking].")}
+			>
 		</div>
 	</div>
 </div>
