@@ -34,10 +34,10 @@
 
 	const FOURTEEN_DAYS = 12096e5;
 	const WITHDRAWL_DEADLINE = new Date(Date.now() + FOURTEEN_DAYS);
-	const DEADLINE_STRING = `${WITHDRAWL_DEADLINE.getFullYear()}-${WITHDRAWL_DEADLINE.getMonth() + 1}-${WITHDRAWL_DEADLINE.getDate()}`
+	const DEADLINE_STRING = `${WITHDRAWL_DEADLINE.getFullYear()}-${WITHDRAWL_DEADLINE.getMonth() + 1}-${WITHDRAWL_DEADLINE.getDate()}`;
 
 	function setBlankField(values) {
-		const test = values.test
+		const test = values.test;
 	}
 
 	function setSelectedItems() {
@@ -48,7 +48,7 @@
 			const ID = input.id;
 	
 			if ((ID === NAME) && (NAME != "" || ID != "")) {				
-				idSet.add(ID)
+				idSet.add(ID);
 			}
 		});
 		
@@ -61,14 +61,14 @@
 		let newValue = document.getElementById(classIDName).value;
 		const ELEMENT = document.getElementsByClassName(classIDName);
 		
-		const DATE_FORMAT_REGEX = /^\d{4}-\d{2}-\d{2}$/
+		const DATE_FORMAT_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 		
 		if (DATE_FORMAT_REGEX.test(newValue)) {
 			const DATE_VALUES = newValue.split('-');
 			const MONTHS = [ "January", "February", "March", "April", "May", "June", 
            					"July", "August", "September", "October", "November", "December" ];
 			
-			newValue = `${MONTHS[DATE_VALUES[1] - 1]} ${DATE_VALUES[2]}, ${DATE_VALUES[0]}`
+			newValue = `${MONTHS[DATE_VALUES[1] - 1]} ${DATE_VALUES[2]}, ${DATE_VALUES[0]}`;
 		}
 
 		for (let i = 0; i < ELEMENT.length; i++) {
