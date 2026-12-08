@@ -68,6 +68,8 @@
 	
 			.right {
 				width: 60%;
+				max-height: 50vh;
+				height: 50vh;
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -79,6 +81,7 @@
 		
 				.email-text{
 					max-height: 50vh;
+					height: 50vh;
 					overflow: scroll;
 					border: 1px solid #d8dbdf;
 					border-radius: 3px;
@@ -155,6 +158,7 @@
 		</div>
 		<div class="suggestion column">
 			<h1>Suggestion</h1>
+			<input type="text" name="software-license" id="software-license" placeholder="Software License">
 			<input type="text" name="other-suggestion" id="other-suggestion" placeholder="Other Suggestion">
 		</div>
 		<div class="correction column">
