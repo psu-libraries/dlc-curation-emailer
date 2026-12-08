@@ -81,13 +81,14 @@
 			.left {
 				width: calc(40% - 16px);
 				padding: 0px 8px;
+				
 				.email-select {
-				--height: 40px;
-				--multiItemBorderRadius: 2px;
-				--multiClearHeight: 10px;
-				--multiClearWidth: 10px;
-				--multiClearTop: 11px;
-				--multiClearRadius: 50%;
+					--height: 40px;
+					--multiItemBorderRadius: 2px;
+					--multiClearHeight: 10px;
+					--multiClearWidth: 10px;
+					--multiClearTop: 11px;
+					--multiClearRadius: 50%;
 				}
 			}
 	
