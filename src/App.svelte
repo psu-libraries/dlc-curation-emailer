@@ -2,32 +2,12 @@
 	import Select from 'svelte-select';
   import Config from './config.json'
 
-  // prop for url search params: ?select=opt1,opt2
-	export let searchParams = [];
-
-	// initial Config.items from searchParams
-	let initialSelections = [];
-	for(let v of searchParams){
-		for (let i of Config.items){
-			if (i.value == v){
-				initialSelections = [...initialSelections,i]
-			}
-		}
-	}
-
 	// actual selection stored here
 	let selections = {};
-	setSelections(initialSelections);
-
-	// link for this set of selections
-	$: link = searchParams.join(",")
 
 	function setSelections(items){
-		console.log("setSelections() called...")
-		
 		for(let g of Config.groups){
 			selections[g.name] = [];
-			searchParams = [];
 		}
 
 		if(!items){
@@ -38,14 +18,12 @@
 			for(let g of Config.groups){
 				if (select.group == g.name) {
 					selections[g.name] = [...selections[g.name], select];
-					searchParams = [...searchParams, select.value]
 				}
 			}
 		}
 	}
 
 	function handleSelect(items) {
-		console.log("handleSelect() called...")
 		setSelections(items ?? [])
 	}
 
@@ -57,8 +35,6 @@
 
 	function setBlankField(values) {
 		const test = values.test
-
-		console.log(test)
 	}
 </script>
 
@@ -102,15 +78,6 @@
 						margin: 0px;
 					}
 				}
-
-				.tools {
-					margin-top: 0.5rem;
-					display: flex;
-					justify-content: space-evenly;
-					flex-direction: row;
-					width: 100%;
-					align-items: center;
-				}
 			}
 		}
 
@@ -133,13 +100,12 @@
 	<div class="email-template">
 		<div class="left">
 			<div class="email-select">
-				<Select 
-					items={Config.items} 
-					value={initialSelections} 
+				<Select
+					items={Config.items}
 					closeListOnChange={false}
 					listOpen={true}
 					oninput={handleSelect}
-					multiple={true} 
+					multiple={true}
 					{groupBy}
 				>
 				</Select>
@@ -150,7 +116,7 @@
 			<div class="email-text">
 				{@html Config.preamble}
 				{#each Config.groups as group}
-					{#if selections[group.name].length > 0 }
+					{#if selections[group.name]?.length > 0 }
 						<p>{@html group.preamble}</p>
 						<ul>
 							{#each selections[group.name] as i}
@@ -161,16 +127,11 @@
 				{/each}
 				{@html Config.postscript}
 			</div>
-		
-			<div class="tools">
-				<button>
-					<a href="?select={ link }">Email Link</a>
-				</button>
-			</div>
 		</div>
 	</div>
 
 	<div class="email-blank-space-text-fields">
+	<!-- TODO change the below names and ids to the labels used in the config.json (where appropriate). This should simplify activation. -->
 		<div class="constant column">
 			<h1>Constant Fields</h1>
 			<input type="text" name="addressee" id="addressee" placeholder="Addressee">
