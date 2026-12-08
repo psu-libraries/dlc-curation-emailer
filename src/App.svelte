@@ -68,10 +68,6 @@
     width: 100vw;
 		height: 100vh;
 
-		user-select: none;
-		-webkit-user-select: none;
-		-moz-user-select: none;
-
 		.email-template {
 			display: flex;
 			flex-direction: row;
