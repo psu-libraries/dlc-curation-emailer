@@ -43,6 +43,10 @@
     width: 100vw;
 		height: 100vh;
 
+		user-select: none;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+
 		.email-template {
 			display: flex;
 			flex-direction: row;
@@ -68,8 +72,14 @@
 				align-items: center;
 				justify-content: center;
 				flex-direction: column;
+
+				user-select: text;
+				-webkit-user-select: text;
+				-moz-user-select: text;
 		
 				.email-text{
+					max-height: 50vh;
+					overflow: scroll;
 					border: 1px solid #d8dbdf;
 					border-radius: 3px;
 					padding: 20px;
@@ -140,6 +150,7 @@
 		</div>
 		<div class="required column">
 			<h1>Required</h1>
+			<input type="number" name="signature-page-number" id="signature-page-number" placeholder="0">
 			<input type="text" name="other-requirement" id="other-requirement" placeholder="Other Requirement">
 		</div>
 		<div class="suggestion column">
