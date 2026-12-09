@@ -1,12 +1,38 @@
 <script>
 	import Select from 'svelte-select';
-  import Config from './config.json'
+  import Standard from './standard.json';
+	import Dataset from './dataset.json'
+	import Withdrawal from './withdrawal.json'
+
+	const MODES = new Set([
+		'standard',
+		'dataset',
+		'withdrawal'
+	]);
+
+	function setMode() {
+		const NEW_MODE = document.getElementById("mode-selector").value;
+
+		MODES.forEach(mode => {
+			const ELEMENTS = [...document.getElementsByClassName(mode)];
+			
+			if (mode === NEW_MODE) {
+				ELEMENTS.forEach(element => {
+					element.classList.remove('hidden');
+				});
+			} else {
+				ELEMENTS.forEach(element => {
+					element.classList.add('hidden');
+				});
+			}
+		});
+	}
 
 	// actual selection stored here
 	let selections = {};
 
 	function setSelections(items){
-		for(let g of Config.groups){
+		for(let g of Standard.groups){
 			selections[g.name] = [];
 		}
 
@@ -15,7 +41,7 @@
 		}
 
 		for (let select of items){
-			for(let g of Config.groups){
+			for(let g of Standard.groups){
 				if (select.group == g.name) {
 					selections[g.name] = [...selections[g.name], select];
 				}
@@ -100,6 +126,20 @@
 			.left {
 				width: calc(40% - 16px);
 				padding: 0px 8px;
+
+				.mode-selection {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					
+					label {
+						margin-right: 0.5rem;
+					}
+
+					select {
+						margin-bottom: 0;
+					}
+				}
 				
 				.email-select {
 					--height: 40px;
@@ -164,42 +204,57 @@
 <div class="app-container">
 	<div class="email-template">
 		<div class="left">
+			<div class="mode-selection">
+				<label for="mode-selector">Template Selection:</label>
+				<select name="mode-selector" id="mode-selector" on:change={() => setMode()}>
+					{#each MODES as mode}
+						<option value="{mode}">{@html mode.charAt(0).toUpperCase() + mode.slice(1)}</option>
+					{/each}
+				</select>
+			</div>
+			<hr>
 			<div class="email-select">
-				<Select
-					items={Config.items}
-					closeListOnChange={false}
-					listOpen={true}
-					oninput={handleSelect}
-					multiple={true}
-					{groupBy}
-				>
-				</Select>
+				<div class="standard">
+					<Select
+						items={Standard.items}
+						closeListOnChange={false}
+						listOpen={true}
+						oninput={handleSelect}
+						multiple={true}
+						placeholder="Please select template items..."
+						{groupBy}
+					>
+					</Select>
+				</div>
 			</div>
 		</div>
 	
 		<div class="right">
 			<div class="email-text">
-				{@html Config.preamble}
-				{#each Config.groups as group}
-					{#if selections[group.name]?.length > 0 }
-						<p>{@html group.preamble}</p>
-						<ul>
-							{#each selections[group.name] as i}
-								{#if i.group !== "withdrawal"}	
+				<div class="standard">
+					{@html Standard.preamble}
+					{#each Standard.groups as group}
+						{#if selections[group.name]?.length > 0 }
+							<p>{@html group.preamble}</p>
+							<ul>
+								{#each selections[group.name] as i}
 									<li><b>{i.label}</b>: {@html i.description}</li>
-								{/if}
-							{/each}
-						</ul>
+								{/each}
+							</ul>
+						{/if}
+					{/each}
+					{@html Standard.postscript}
+				</div>
 
-						<!-- Render withdrawal statement separately with its own formatting -->
-						{#each selections[group.name] as i}
-							{#if i.group === "withdrawal"}	
-								{@html i.description}
-							{/if}
-						{/each}
-					{/if}
-				{/each}
-				{@html Config.postscript}
+				<div class="dataset hidden">
+
+				</div>
+
+				<div class="withdrawal hidden">
+					{@html Withdrawal.preamble}
+					{@html Withdrawal.description}
+					{@html Withdrawal.postscript}
+				</div>
 			</div>
 		</div>
 	</div>
@@ -232,7 +287,7 @@
 			>
 		</div>
 
-		<div class="required column">
+		<div class="standard required column">
 			<h1>Required</h1>
 			<input
 				type="number"
@@ -250,7 +305,7 @@
 			>
 		</div>
 
-		<div class="suggestion column">
+		<div class="standard suggestion column">
 			<h1>Suggestion</h1>
 			<input
 				type="text"
@@ -268,7 +323,7 @@
 			>
 		</div>
 
-		<div class="correction column">
+		<div class="standard correction column">
 			<h1>Correction</h1>
 			<input
 				type="text"
@@ -279,7 +334,7 @@
 			>
 		</div>
 		
-		<div class="withdrawal column">
+		<div class="withdrawal hidden column">
 			<h1>Withdrawal</h1>
 			<input
 				type="date"
