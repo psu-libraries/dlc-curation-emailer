@@ -93,6 +93,7 @@
 		.email-template {
 			display: flex;
 			flex-direction: row;
+			flex-wrap: wrap;
 			padding: 8px;
 			justify-content: space-between;
 
@@ -113,6 +114,7 @@
 			.right {
 				width: 60%;
 				max-height: 50vh;
+				min-width: 580px;;
 				height: 50vh;
 				display: flex;
 				align-items: center;
@@ -126,7 +128,7 @@
 				.email-text{
 					max-height: 50vh;
 					height: 50vh;
-					overflow: scroll;
+					overflow-y: scroll;
 					border: 1px solid #d8dbdf;
 					border-radius: 3px;
 					padding: 20px;
@@ -148,6 +150,12 @@
 			.column {
 				width: 20%;
 				text-align: center;
+				min-width: 170px;
+
+				input {
+					width: 100%;
+					max-width: 80%;
+				}
 			}
 		}
   }
