@@ -1,6 +1,6 @@
 {
     "preamble": "<p>Dear <span class=\"email-addressee\">____</span>, </p><p>Thank you for your ScholarSphere deposit [<a href=\"\" class=\"deposit-link\">link</a>]. After we receive a submission, we review it to ensure that it is as complete, accessible, and understandable as possible. If we identified any required or suggested changes for you to make, they are outlined below.</p>",
-    "postscript": "<p>Please let us know if you have any questions or concerns. We would be happy to discuss our review of your submission should you wish to do so.</p><p>Sincerely,<br/><span class=\"email-sender\">______</span></p>",
+    "postscript": "<p>Please let us know if you have any questions or concerns. We would be happy to discuss our review of your submission should you wish to do so.</p><p>Sincerely,<br/><span class=\"email-sender\">______</span></p><p style=\"font-size: 14px;\">ScholarSphere Curation Team</p>",
     "groups": [
         {
             "name": "required",
