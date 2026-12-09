@@ -67,3 +67,7 @@ button:focus {
 .hidden {
 	display: none;
 }
+
+.deposit-text {
+	font-style: italic;
+}

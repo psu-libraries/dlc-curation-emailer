@@ -26,6 +26,10 @@
 				});
 			}
 		});
+
+		setTimeout(() => {
+			setSelectedItems();
+		}, 1);
 	}
 
 	// actual selection stored here
@@ -85,7 +89,7 @@
 
 	function inputHandler(classIDName, defaultValue) {
 		let newValue = document.getElementById(classIDName).value;
-		const ELEMENT = document.getElementsByClassName(classIDName);
+		const ELEMENT = [...document.getElementsByClassName(classIDName)];
 		
 		const DATE_FORMAT_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 		
@@ -97,17 +101,24 @@
 			newValue = `${MONTHS[DATE_VALUES[1] - 1]} ${DATE_VALUES[2]}, ${DATE_VALUES[0]}`;
 		}
 
-		for (let i = 0; i < ELEMENT.length; i++) {
+		ELEMENT.forEach(e => {
 			if (newValue === "" && defaultValue === "SKIP") {
 				return;
 			} else if (newValue === "") {
-				ELEMENT[i].textContent = defaultValue;
+				e.textContent = defaultValue;
 			} else {
-				ELEMENT[i].textContent = newValue;
-	
-				if (ELEMENT[i].localName === 'a') ELEMENT[i].href = newValue;
+				e.textContent = newValue;
 			}
-		}
+		});
+	}
+
+	function setDepositLink(anchorClassName, inputId) {
+		const NEW_LINK = document.getElementById(inputId).value;
+		const ANCHORS = [...document.getElementsByClassName(anchorClassName)];
+
+		ANCHORS.forEach(a => {
+			a.href = NEW_LINK;
+		});
 	}
 </script>
 
@@ -278,12 +289,19 @@
 				placeholder="Sender"
 				on:input={() => inputHandler("email-sender", "______")}
 			>
+			<input 
+				type="text"
+				name="deposit-text"
+				id="deposit-text"
+				placeholder="Deposit Link Text"
+				on:input={() => inputHandler("deposit-text", "link")}
+			>
 			<input
 				type="text"
 				name="deposit-link"
 				id="deposit-link"
 				placeholder="Deposit Link"
-				on:input={() => inputHandler("deposit-link", "link")}
+				on:input={() => setDepositLink("deposit-text", "deposit-link")}
 			>
 		</div>
 
@@ -347,7 +365,7 @@
 				type="text"
 				name="expected-outcome"
 				id="expected-outcome"
-				placeholder="Expected outcome"
+				placeholder="Expected Outcome"
 				on:input={() => inputHandler("expected-outcome", "[insert sentence about what specific outcome/file we are seeking].")}
 			>
 		</div>
