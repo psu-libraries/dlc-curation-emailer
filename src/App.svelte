@@ -185,9 +185,18 @@
 						<p>{@html group.preamble}</p>
 						<ul>
 							{#each selections[group.name] as i}
-								<li><b>{i.label}</b>: {@html i.description}</li>
+								{#if i.group !== "withdrawal"}	
+									<li><b>{i.label}</b>: {@html i.description}</li>
+								{/if}
 							{/each}
 						</ul>
+
+						<!-- Render withdrawal statement separately with its own formatting -->
+						{#each selections[group.name] as i}
+							{#if i.group === "withdrawal"}	
+								{@html i.description}
+							{/if}
+						{/each}
 					{/if}
 				{/each}
 				{@html Config.postscript}
@@ -270,8 +279,8 @@
 			>
 		</div>
 		
-		<div class="withdrawl column">
-			<h1>Withdrawl</h1>
+		<div class="withdrawal column">
+			<h1>Withdrawal</h1>
 			<input
 				type="date"
 				name="provided-by"
