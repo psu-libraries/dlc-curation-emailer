@@ -1,4 +1,5 @@
 {
-  "preamble": "",
-  "postscript": ""
+  "preamble": "<p>Dear <span class=\"email-addressee\">[ADDRESSEE]</span>,</p><p>Thank you for depositing your data set, <a href=\"\" class=\"deposit-text\">[DEPOSIT TITLE & LINK]</a>, to ScholarSphere.</p><p>After we receive a data set, we review it to ensure that the works we host are as complete and understandable as possible. We have reviewed your deposit and have the following recommendations for you:</p>",
+  "list": "<ul><li>Recommendation #1: </li><li>Recommendation #2: </li><li>Recommendation #3: </li><li>Recommendation #4: </li></ul>",
+  "postscript": "<p>Please let us know if you have any questions about these recommendations; we would be happy to discuss our review of your data set deposit further, if you would like. We look forward to hearing your response.</p></p><p>Sincerely,<br/><span class=\"email-sender\">[SENDER]</span></p><p style=\"font-size: 14px;\">ScholarSphere Curation Team</p>"
 }

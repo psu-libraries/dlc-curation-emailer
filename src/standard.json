@@ -1,13 +1,13 @@
 {
-    "preamble": "<p>Dear <span class=\"email-addressee\">____</span>, </p><p>Thank you for your ScholarSphere deposit [<a href=\"\" class=\"deposit-text\">link</a>]. After we receive a submission, we review it to ensure that it is as complete, accessible, and understandable as possible. If we identified any required or suggested changes for you to make, they are outlined below.</p>",
-    "postscript": "<p>Please let us know if you have any questions or concerns. We would be happy to discuss our review of your submission should you wish to do so.</p><p>Sincerely,<br/><span class=\"email-sender\">______</span></p><p style=\"font-size: 14px;\">ScholarSphere Curation Team</p>",
+    "preamble": "<p>Dear <span class=\"email-addressee\">[ADDRESSEE]</span>, </p><p>Thank you for your ScholarSphere deposit <a href=\"\" class=\"deposit-text\">[DEPOSIT TITLE & LINK]</a>. After we receive a submission, we review it to ensure that it is as complete, accessible, and understandable as possible. If we identified any required or suggested changes for you to make, they are outlined below.</p>",
+    "postscript": "<p>Please let us know if you have any questions or concerns. We would be happy to discuss our review of your submission should you wish to do so.</p><p>Sincerely,<br/><span class=\"email-sender\">[SENDER]</span></p><p style=\"font-size: 14px;\">ScholarSphere Curation Team</p>",
     "groups": [
         {
             "name": "required",
             "preamble": "The following issue(s) must be addressed immediately to satisfy <a href='https://scholarsphere.psu.edu/policies#requirements-for-deposit'>ScholarSphere's requirements for deposit</a>:"
         },{
             "name": "suggestion",
-            "preamble": "To improve your submission, we strongly encourage the following changes:"
+            "preamble": "To make the submission more complete and useful in the long-term, we strongly recommend changes listed below. Not making these changes may affect how long the submission is retained by the repository (see <a href=\"https://scholarsphere.psu.edu/policies#preservation-policy\">ScholarSphere’s Preservation Policy</a>):"
         },{
             "name": "correction",
             "preamble": "In accordance with <a href='https://scholarsphere.psu.edu/policies#curation-policy'>ScholarSphere's curation policy</a>, we corrected the deposit metadata as follows:"
@@ -17,7 +17,7 @@
         {
             "label": "Remove file(s) with signatures",
             "value": "required_signature",
-            "description": "Your file contains a signature on page <span class=\"signature-page-number\">____</span>. Documents with signatures are not accepted on ScholarSphere. Please upload files with signature(s) removed within two weeks or they will be removed on your behalf.",
+            "description": "Your file contains a signature on page <span class=\"signature-page-number\">[PAGE NUMBER]</span>. Documents with signatures are not accepted on ScholarSphere. Please upload files with signature(s) removed within two weeks or they will be removed on your behalf.",
             "group": "required"
         },
         {
@@ -35,7 +35,7 @@
         {
             "label": "Other Requirement",
             "value": "required_other",
-            "description": "<span class=\"other-requirement\">requirement description...</span>",
+            "description": "<span class=\"other-requirement\">[OTHER REQUIREMENT]</span>",
             "group": "required"
         },
         {
@@ -69,15 +69,21 @@
             "group": "suggestion"
         },
         {
-            "label": "Software License Used for Non-Software Content",
-            "value": "suggestion_nonsoftware_license",
-            "description": "The license you have selected (<span class=\"software-license\">___</span>) is for software source code, however your deposit does not include software source code. Please consider changing the license to a <a href='https://creativecommons.org/licenses/'>Creative Commons license</a>, which is more suitable for this material. You may create a new version with the updated license or, if you prefer, I can update the license on the current version.",
+            "label": "Use Creative Commons License",
+            "value": "suggestion_creative_commons_license",
+            "description": "The license you have selected (<span class=\"software-license\">[LICENSE]</span>) is not recommended for this submission. Please consider changing the license to a <a href='https://creativecommons.org/licenses/'>Creative Commons license</a>, which is more suitable for this material.",
+            "group": "suggestion"
+        },
+        {
+            "label": "Use Open-Source License",
+            "value": "suggestion_open_source_license",
+            "description": "The license you have selected (<span class=\"software-license\">[LICENSE]</span>) is not recommended for software. Consider updating the work with an open-source software license, such as MIT, BSD-3, or GPLv3. This resource may help you select an appropriate license: <a href=\"https://choosealicense.com\">https://choosealicense.com</a>.",
             "group": "suggestion"
         },
         {
             "label": "Other Suggestion",
             "value": "suggestion_other",
-            "description": "<span class=\"other-suggestion\">suggestion description...</span>",
+            "description": "<span class=\"other-suggestion\">[OTHER SUGGESTION...]</span>",
             "group": "suggestion"
         },
         {
@@ -101,7 +107,7 @@
         {
             "label": "Other Correction",
             "value": "correction_other",
-            "description": "<span class=\"other-correction\">correction description...<span>",
+            "description": "<span class=\"other-correction\">[OTHER CORRECTION...]<span>",
             "group": "correction"
         }
     ]

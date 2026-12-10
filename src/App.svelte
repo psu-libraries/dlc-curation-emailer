@@ -66,10 +66,6 @@
 	const WITHDRAWL_DEADLINE = new Date(Date.now() + FOURTEEN_DAYS);
 	const DEADLINE_STRING = `${WITHDRAWL_DEADLINE.getFullYear()}-${WITHDRAWL_DEADLINE.getMonth() + 1}-${WITHDRAWL_DEADLINE.getDate()}`;
 
-	function setBlankField(values) {
-		const test = values.test;
-	}
-
 	function setSelectedItems() {
 		let idSet = new Set();
 
@@ -102,7 +98,7 @@
 		}
 
 		ELEMENT.forEach(e => {
-			if (newValue === "" && defaultValue === "SKIP") {
+			if (newValue === "" && defaultValue === "SKIP") { // Allows setSelectedItems() to populate fields properly when they render on the page 
 				return;
 			} else if (newValue === "") {
 				e.textContent = defaultValue;
@@ -258,7 +254,9 @@
 				</div>
 
 				<div class="dataset hidden">
-
+					{@html Dataset.preamble}
+					{@html Dataset.list}
+					{@html Dataset.postscript}
 				</div>
 
 				<div class="withdrawal hidden">
@@ -278,7 +276,7 @@
 				name="email-addressee"
 				id="email-addressee"
 				placeholder="Addressee"
-				on:input={() => inputHandler("email-addressee", "____")}
+				on:input={() => inputHandler("email-addressee", "[ADDRESSEE]")}
 				data-1p-ignore
 				data-lpignore="true"
 			>
@@ -287,17 +285,17 @@
 				name="email-sender"
 				id="email-sender"
 				placeholder="Sender"
-				on:input={() => inputHandler("email-sender", "______")}
+				on:input={() => inputHandler("email-sender", "[SENDER]")}
 			>
 			<input 
 				type="text"
 				name="deposit-text"
 				id="deposit-text"
-				placeholder="Deposit Link Text"
-				on:input={() => inputHandler("deposit-text", "link")}
+				placeholder="Deposit Title"
+				on:input={() => inputHandler("deposit-text", "[DEPOSIT TITLE & LINK]")}
 			>
 			<input
-				type="text"
+				type="url"
 				name="deposit-link"
 				id="deposit-link"
 				placeholder="Deposit Link"
@@ -308,18 +306,18 @@
 		<div class="standard required column">
 			<h1>Required</h1>
 			<input
-				type="number"
+				type="text"
 				name="signature-page-number"
 				id="signature-page-number"
 				placeholder="Page Number"
-				on:input={() => inputHandler("signature-page-number", "____")}
+				on:input={() => inputHandler("signature-page-number", "[PAGE NUMBER]")}
 			>
 			<input
 				type="text"
 				name="other-requirement"
 				id="other-requirement"
 				placeholder="Other Requirement"
-				on:input={() => inputHandler("other-requirement", "requirement description...")}
+				on:input={() => inputHandler("other-requirement", "[OTHER REQUIREMENT...]")}
 			>
 		</div>
 
@@ -330,14 +328,14 @@
 				name="software-license"
 				id="software-license"
 				placeholder="Software License"
-				on:input={() => inputHandler("software-license", "___")}
+				on:input={() => inputHandler("software-license", "[LICENSE]")}
 			>
 			<input
 				type="text"
 				name="other-suggestion"
 				id="other-suggestion"
 				placeholder="Other Suggestion"
-				on:input={() => inputHandler("other-suggestion", "suggestion description...")}
+				on:input={() => inputHandler("other-suggestion", "[OTHER SUGGESTION...]")}
 			>
 		</div>
 
@@ -348,7 +346,7 @@
 				name="other-correction"
 				id="other-correction"
 				placeholder="Other Correction"
-				on:input={() => inputHandler("other-correction", "correction description...")}
+				on:input={() => inputHandler("other-correction", "[OTHER CORRECTION...]")}
 			>
 		</div>
 		
@@ -359,14 +357,14 @@
 				name="provided-by"
 				id="provided-by"
 				value="{DEADLINE_STRING}"
-				on:input={() => inputHandler("provided-by", "[date]")}
+				on:input={() => inputHandler("provided-by", "[DATE]")}
 			>
 			<input
 				type="text"
 				name="expected-outcome"
 				id="expected-outcome"
 				placeholder="Expected Outcome"
-				on:input={() => inputHandler("expected-outcome", "[insert sentence about what specific outcome/file we are seeking].")}
+				on:input={() => inputHandler("expected-outcome", "[EXPECTED OUTCOME...]")}
 			>
 		</div>
 	</div>
