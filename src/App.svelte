@@ -63,8 +63,8 @@
 	const groupBy = (item) => item.group;
 
 	const FOURTEEN_DAYS = 12096e5;
-	const WITHDRAWL_DEADLINE = new Date(Date.now() + FOURTEEN_DAYS);
-	const DEADLINE_STRING = `${WITHDRAWL_DEADLINE.getFullYear()}-${WITHDRAWL_DEADLINE.getMonth() + 1}-${WITHDRAWL_DEADLINE.getDate()}`;
+	const WITHDRAWAL_DEADLINE = new Date(Date.now() + FOURTEEN_DAYS);
+	const DEADLINE_STRING = `${WITHDRAWAL_DEADLINE.getFullYear()}-${WITHDRAWAL_DEADLINE.getMonth() + 1}-${WITHDRAWAL_DEADLINE.getDate()}`;
 
 	function setSelectedItems() {
 		let idSet = new Set();
