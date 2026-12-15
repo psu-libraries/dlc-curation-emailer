@@ -59,7 +59,7 @@
         {
             "label": "Upload README.txt",
             "value": "suggestion_readme",
-            "description": "Readme files are required for datasets and code deposits. Please provide a README file to document your dataset or code. A guide with a README template is available <a href='https://github.com/psu-stewardship/scholarsphere/wiki/README-Guide'>here</a>.",
+            "description": "Readme files are required for datasets and code deposits. Please provide a README file to document your dataset or code. A guide with a README template is available <a href='https://docs.scholarsphere.psu.edu/deposit-prepare-work/writing-readme/'>here</a>.",
             "group": "suggestion"
         },
         {
