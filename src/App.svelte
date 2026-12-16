@@ -116,6 +116,12 @@
 			a.href = NEW_LINK;
 		});
 	}
+
+	setTimeout(() => {
+		const SELECT_INPUT = document.querySelector('.svelte-wcuznj');
+
+		SELECT_INPUT.ariaLabel = "Select template items";
+	}, 1);
 </script>
 
 <style>
@@ -279,6 +285,7 @@
 				on:input={() => inputHandler("email-addressee", "[ADDRESSEE]")}
 				data-1p-ignore
 				data-lpignore="true"
+				aria-label="Email Addressee"
 			>
 			<input
 				type="text"
@@ -286,6 +293,7 @@
 				id="email-sender"
 				placeholder="Sender"
 				on:input={() => inputHandler("email-sender", "[SENDER]")}
+				aria-label="Email Sender"
 			>
 			<input 
 				type="text"
@@ -293,6 +301,7 @@
 				id="deposit-text"
 				placeholder="Deposit Title"
 				on:input={() => inputHandler("deposit-text", "[DEPOSIT TITLE & LINK]")}
+				aria-label="Deposit Link Text"
 			>
 			<input
 				type="url"
@@ -300,6 +309,7 @@
 				id="deposit-link"
 				placeholder="Deposit Link"
 				on:input={() => setDepositLink("deposit-text", "deposit-link")}
+				aria-label="Deposit Link URL"
 			>
 		</div>
 
@@ -311,6 +321,7 @@
 				id="signature-page-number"
 				placeholder="Page Number"
 				on:input={() => inputHandler("signature-page-number", "[PAGE NUMBER]")}
+				aria-label="Signature Page Number"
 			>
 			<input
 				type="text"
@@ -318,6 +329,7 @@
 				id="other-requirement"
 				placeholder="Other Requirement"
 				on:input={() => inputHandler("other-requirement", "[OTHER REQUIREMENT...]")}
+				aria-label="Other Requirement"
 			>
 		</div>
 
@@ -329,6 +341,7 @@
 				id="software-license"
 				placeholder="Software License"
 				on:input={() => inputHandler("software-license", "[LICENSE]")}
+				aria-label="Software License"
 			>
 			<input
 				type="text"
@@ -336,6 +349,7 @@
 				id="other-suggestion"
 				placeholder="Other Suggestion"
 				on:input={() => inputHandler("other-suggestion", "[OTHER SUGGESTION...]")}
+				aria-label="Other Suggestion"
 			>
 		</div>
 
@@ -347,6 +361,7 @@
 				id="other-correction"
 				placeholder="Other Correction"
 				on:input={() => inputHandler("other-correction", "[OTHER CORRECTION...]")}
+				aria-label="Other Correction"
 			>
 		</div>
 		
@@ -358,6 +373,7 @@
 				id="provided-by"
 				value="{DEADLINE_STRING}"
 				on:input={() => inputHandler("provided-by", "[DATE]")}
+				aria-label="Provided by"
 			>
 			<input
 				type="text"
@@ -365,6 +381,7 @@
 				id="expected-outcome"
 				placeholder="Expected Outcome"
 				on:input={() => inputHandler("expected-outcome", "[EXPECTED OUTCOME...]")}
+				aria-label="expected outcome"
 			>
 		</div>
 	</div>
